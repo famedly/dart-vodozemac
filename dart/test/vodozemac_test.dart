@@ -812,6 +812,19 @@ void main() async {
         '7iaw3Ur350mqGo7jwQrpkj9hiYB3Lkc/iBml1JQODbJ6wYX4oOHV+E+IvIh/1nsUNzLDBMxfqa2Ob1f1ACio/w==',
       );
     });
+    // 300 bytes pad to 5 SHA-256 and 3 SHA-512 blocks, so the multi-block
+    // paths of the SIMD backends run too (the AVX2 SHA-512 one does blocks in pairs).
+    test('Sha multi-block', () {
+      final input = List.generate(300, (i) => i % 256);
+      expect(
+        base64Encode(CryptoUtils.sha256(input: input)),
+        'dyiuLyw24qqvvnnKFMh64viefIjEOQ7Lv4Lc6IcGlY0=',
+      );
+      expect(
+        base64Encode(CryptoUtils.sha512(input: input)),
+        '8dyi62d7MDJlsLm6/w4GEgKBjzXBRwppu6qbtmAl6UjZDlZeaWQlBsYhOu88+ekpNXpZ2iY96zTRI229zaJ5sw==',
+      );
+    });
     test('hmac', () {
       expect(
         base64Encode(CryptoUtils.hmac(
