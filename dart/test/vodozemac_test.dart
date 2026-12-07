@@ -801,6 +801,72 @@ void main() async {
     });
   });
 
+  // Pickles written by vodozemac 0.11.2, so a vodozemac upgrade that breaks
+  // the pickles apps have stored fails here.
+  group('Pickles from vodozemac 0.11.2', () {
+    final pickleKey = Uint8List.fromList(List.generate(32, (i) => i));
+
+    test('Account can be unpickled', () {
+      final account = Account.fromPickleEncrypted(
+        pickle:
+            '0uyYLlC/hkosfUpbCp68AuiVKINJrw1+g1SHtX1+E9ZxA9rcSrLv4a2zaDREHxkjQeovuWAGHiq8+XL2yBS6QnD+KT0yrc4ncKwkodljNsKsTlkNA0bYsnDn3sC30VO/eIHsBV+4gbGXYl2HFD54/lxs1EGJfbFkk2Y/tz9ouhGiQ3YQr+h6G8vubMhXswMu1WWxjIVVG8Wtafsf5EWjs8csJbFXvvSXzqHZYRA6cLXteFYrOycBlUgQxBeT5TaVCNz11AJL8iTBWNqSM/gK87OAs6Bj4ujWDQMeGNI6gx2AxmlgzuErLlsp3gyX3iW6H/KZsWvaBltoVRNHcgS59P/hwF7488zcBKBMCwmtfLJIaEPjqgQy3qy3YD8SDA5kw0JIRucTczkOKB3It3UC90XZpJXx6nemrK0kXwvMnfrvAfAmUNWEh3kzbh5vqi1pX1a+87kFlB6D4FzrVkuKss7p9QHwDLyX9PseG5Vzqc/GEjkURr7BSl0hJ0iPu0oeXZappuPIi792tfoUSIerGnZWlg3lKYlwkLfdpxHTgD89mvqdWLwhaaCuLgJraZvSuzsu3KDPnb8',
+        pickleKey: pickleKey,
+      );
+      check(
+        account.ed25519Key.toBase64(),
+      ).equals('ivDEw73UlizcIBQBHo/oDpgvQTA5N4MZpXkszbwRpTQ');
+      check(
+        account.curve25519Key.toBase64(),
+      ).equals('hUY53KiYDcpnybhL+Lh1aC43QHg/qxERxiuWxz5H8gA');
+    });
+
+    test('Session can be unpickled and decrypts', () {
+      final session = Session.fromPickleEncrypted(
+        pickle:
+            'tFKi9KwPwztZfDjG7/1uB42bkG6DQjHoEefCHELncFnIciNaDug8905mnI7uy9lXC53ZDBY/CevBpFkr0SWy5TwqzlszoFvxHGVO68PaC21f50Gos6NC2WFpr5h+bVYAxGUa6+wVkhKWh+mwEH/6vFu3seMrfjGM6N9WkfrkXUg3h+yO/5Clz3MJPMs68/iSIkx+KuaHuU+a15+ThgJYVjPr5tEzA2Bpg2opnCPtDWZtMLyfmWDWcVbmrc7yxxgyFBbYJ75PIlssNMd60IIALJe+uz5TfPkk6aGszw++FGNPGCogFVUolhhgfxM+LYM6Ph8srH8r0swKmD9Hyx6bAY2Fj3K229+G73iaYhCsBpZ83P4kefTmbouKUqGzxf8V/E9cHXpiszmCALH7Yiha995Fp4GEelXLBcV3LmDoNBCN9VlFTGeqwn/HmlIrz7zRKo9DpcFqP4pYu4ef/XjgdNMVTEy2ub7kG3VLFTzl5x4gNgNCz7BpfRSx0ygNM1QFwO+pfcL/QGMZp71tDafUjuVm2jdaJL89tBQkVy9e4al3/6tS6Ib59oEhH/+bpCLjmodEWMxaPpRWZ878C4ODRfu+2eWxikO8Za361cfEGr0N6hV2gg4L+x3KEk5SSkvGMoptkEgOYKThGXthqK+mya+aT9J+03sy7DX6msIhrOtQP7TIV7MD0gbDI8GAD0dmm9Pi/lclzXj8Nzfyl6x2GgwK0JrGu6TP29iSN5eG6H8bkM7lgX7wlN5taw9BY5u5nPPk1r5jASpZmBkVpcSK3/HJrvI3gkA5V1UoJVo9JZMGEnx3LZGvZxg0rc5wA51XsS45BnWEj7WY4yLmpYpHFb7S6/srCiraDwOLAl6vlMTmzzm90xYximc/A3iurYqqWJRyOgHO7+EYnc7gJUy2wpIcH2jxkRhWanx9bF/xFpERiYLcOch80j1g/ejo3gpUISe4tLLerv0G9NWW5lXXLIXQVmP+KTEoq/NOibjwII2jbgWKO5XtSsjFyEUzVWuZbGA00Ct8zquTQCXM/lIxD4seILJCIqNgRsgkJSJe2z1j2JlsqFMN+LULvJE0i8J4RhcS88dTJb5BP9QfYg4fBVHPSwVyMyheoS+PVbx7LNgzk2vdV8OWZklgIo8oHHvW8ybi6fG6y2ji/xwYFfS/Kff1hytqdxEuvfCByQq8RGeomO7f0MOS+sbwiPog/uk9w5YWpn/QpWgNMs2xr1Kc2pxEWmvfa1R9oP0w/IJCyjscKo2Iyr9Uky6r6PVgMAHt67UAsEdakd54npe+jMLeq9qDK+5pIkSoqxfCDYshbB8KLlldNuM/wNvwQfHUjymB2fl/IN6dA3CIZaMPFq5QkVOiilk9/2aauRzEGG74T7EUeg7TRcFM8kjKr3iQr2pA5quCPI80FEW1l/CWYsV/MaiU+xKaVdDHUATPOS8blNjZcc4Ur0RtpQucYhZmd3hur1XceHun7DCO9keO2bCPUcjH7v429yFOWxvIVE9eYvJbz+/b22cUYB02tyCo6zOqD5q7vWUOQqSMNjahyVTPJQ826jABAWhI',
+        pickleKey: pickleKey,
+      );
+      check(
+        session.sessionId,
+      ).equals('+beo/HgDGsdSusQKkCHSBG2KJ9Jec8CaaCjtXwHhLrQ');
+      check(
+        session.decrypt(
+          messageType: 0,
+          ciphertext:
+              'Awogb77NEsfwn3hTeWLT+BoSYc+KX0ZQVWHzk22km6EKbCsSICPYLdVGkpKx2W9Tuf+vNFa3W54m04jJaDKhHVsJjOVhGiAcYoCWD9eVk3k3frYO6k5Wkd+iyJa+fUFisZvUchPnaiI/AwogkOXyTTdWLLb3WbdEROjpFY2Y4qXo6jZlEMKrKYHdsVsQASIQOsOMoGLCtilRfeJrKkCBfnx4XW8TqbZI',
+        ),
+      ).equals('second');
+    });
+
+    test('GroupSession can be unpickled', () {
+      final session = GroupSession.fromPickleEncrypted(
+        pickle:
+            'spg1sNTw7yGFv148SDEw0PVxwESe62BEwkhWZ3CkN0Fz8pVWB8UdJl6VUPRUKnRR7qOqEpXZyOTGDGdVrvasPBAyQwPx0SSeOz4cl5hfpkwy0+/zFc9q+a7iJ+8cXU9er9tHFifewUKMcha+h7Mu96W+Vs18pvM5CffSkAV3KeCj+sbrGOIVaY8orh+ySOpG1tf0UowX7E86bwbIFkvV+EOTjWAv06ikLBOvyE1ng8+gZ7dQeKup5ns0va3SMgdN0FXs285rPlyF9yAIAD7llfS0xWYrzC9vxceaEtGs+IrvVrV6kAd3Q7FPAz4nmhKvIaj9bSNdP2V8yMfs6bALic/uKbLqtOkx1Dbfy3KhkVTPyh57FDDQ91RPHfrMyd3GaYz9kMEHg6QTRtvPqTRkpe/t62O6j1bTrOdvpI8oWnG408SWdUIkqnKOxIx5Z1bbTWQP8UDIT8QTCbUYIu/viQ1RTaWKb3jkCQUAja7TzP2GlFfzLl9H6ozBNrwue7xXIQHx3UsORKPuvSYI9cGutNhWMjFGAl13wG/XNXu3n6Km6NBR7dS12sJM7h6ujfIIi4oNMeBXM8tyFC77gD5+aJiVunAHhO3RLqyUrJokbG6Bt1EDwqQn3iNyCd/Zr7CePY2YMy5C2KT575DyEj+emLl8o19QHDCUti0+DrLig1K9wLMO92jAW8GV8AzcdAY3RAh59NZS6BBFE0Eb8YwTX8Arxl1dg7clW4J25DjvhGvtKP74dc0EcHPpQtvn3NFfXQOy69rY1H6m+VGyjIXmenwD+FZ7mmldMMYke2Y0tVfPS9P09aROb+BoVufo3NAPvR6MyjldxXhtc9iDSADBtx6GA0UZ4AjX5lm9T3gUWleGxG+kRu02ZrxCjg+yREVDp4m7jlyG0o9OId9agTKtbAsr6G9cltCB',
+        pickleKey: pickleKey,
+      );
+      check(
+        session.sessionId,
+      ).equals('BCvcCz6vYPM3PLll0uDsmcUoLGCB61JWJR8B+xWC5r0');
+      check(session.messageIndex).equals(1);
+    });
+
+    test('InboundGroupSession can be unpickled and decrypts', () {
+      final session = InboundGroupSession.fromPickleEncrypted(
+        pickle:
+            'j794y3OvhHo2yAbDs0bENda5o1Ci6kh/4M+hnw0v5eKRMTRjfsRxoOkIWFzc+cK4F61WUNxWomoFuzPA31bQho6ApM0bzhYAJmvx/wQ7kWWtRQypaUKIbYaYRkymusSsjiZ+2nmjlv+bUMTjAtu1d3rGVEJasgR+akSk8qZIWB6FjV5bfhR0AsNtmlWg/uBca7FoZsaluS9JBqNjwBjz3LSiqotNnFFkrnQwsZApFOuLiCSl2tOXEtH+hxwwo9UQ3cxUWIGcOQc5Dwquu2j5pwttjD87BOISGBsS/NGzPbcTWlQxl+m9WLGCSb0uuApfw19x//h9WPFYsR8KoNRlU/Pmf7KpA8BYG48+jy6C6ZoICYLM+OiupKWOVD8CP3BzF1C1akVknVMb5vfziZ+3BoarkMAA9FWJRYly+XU0OqJxWUjWsJ7GsSVOZvoSruNgnXhyFGOKRgTi6gfisdBggLDO9p8bsdxzYta3mXMW5Dead++ILHnhjn3qcsn+4XjEc6SruI7e6fsPgOzfZ1sEeubKHyxeca30XSDV8fWoWQcVBG048DPdGypmP0390GYzlbJccujQvrS8ZlTW4avKeqnkNt2X5b8rN7xOX3Zi3Z4FYmHb9MO94ksSW4ruWfpVoy5sXofNSqyaZpoDI3a9LS2HeTkkLT6Dqlg57xPM8Ac2N1qn+WfY/Im0jDg08FoVp5qIXXWeFpzRARX3OdWYV+Wtjx+Oupz+a+YQz782gJHb/XlU7+z34xqHHJT3UBqfMZTIJxnNLPKHVPOyluidPErK06KeKW4wAzx0O5NP+DRv5Hc3upnzwy7MsD2QBGOukQSeu/h1DVuYtc2wIht7hCHMH1IfQ98cPIdxtda6S4+00idQlUQza9oP9t3/wKTeTj5jii68AKPI2bFePb5kerfiYsoSvoRLg6KfVSF30mXopPlsyjs8XA',
+        pickleKey: pickleKey,
+      );
+      check(
+        session.sessionId,
+      ).equals('BCvcCz6vYPM3PLll0uDsmcUoLGCB61JWJR8B+xWC5r0');
+      check(
+        session.decrypt(
+          'AwgAEhDBYQiO/ePFFPs+sGSJYcNwdl/I2bF1hes0M/XnpTeXgc0RiJUF1m02aBZK+MWJQmgi/CGWprgNK86795+Z4SogXaIz0Cb4S+ATEG9WKQDCcJFiQ2J9tbcD',
+        ),
+      ).has('plaintext', (res) => res.plaintext).equals('megolm');
+    });
+  });
+
   group('CryptoUtils', () {
     test('Sha', () {
       expect(
