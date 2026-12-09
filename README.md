@@ -24,3 +24,5 @@ backend. Both web and native are supported. You need to provide the path to the 
 # To test it for dart web
 ./scripts/run_web_tests.sh
 ```
+### Other
+dart-vodozemac is licensed under the GNU Affero General Public License v3.0 or later. Famedly GmbH grants an additional permission, the Application Store Exception, for distribution through the Apple App Store: see APP_STORE_EXCEPTION.md.
