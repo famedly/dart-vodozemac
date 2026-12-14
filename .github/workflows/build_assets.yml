@@ -125,6 +125,14 @@ jobs:
           mkdir assets
           cp "rust/target/$target/release/vodozemac_bindings_dart.dll" \
             "assets/vodozemac_bindings_dart-windows-${{ matrix.arch }}.dll"
+      # shortcut: the pinned setup-dart's setup.sh runs `unzip -o <zip> -d <dir>`, which the windows-2025 image
+      # dropped (20261207); Windows' own bsdtar reads zips. Drop this step once a newer setup-dart is on the org allowlist.
+      - name: Provide unzip for setup-dart
+        if: matrix.arch == 'x64'
+        run: |
+          mkdir -p "$RUNNER_TEMP/unzip"
+          printf '#!/bin/bash\nexec /c/Windows/System32/tar.exe -xf "$2" -C "$4"\n' > "$RUNNER_TEMP/unzip/unzip"
+          echo "$RUNNER_TEMP/unzip" >> "$GITHUB_PATH"
       # shortcut: arm64 is cross-compiled and only built, not run; test it on a windows-11-arm runner if it ever breaks.
       - uses: dart-lang/setup-dart@a57a6c04cf7d4840e88432aad6281d1e125f0d46
         if: matrix.arch == 'x64'
