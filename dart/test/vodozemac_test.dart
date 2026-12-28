@@ -948,6 +948,27 @@ void main() async {
       );
     });
 
+    test('AES-CTR over many blocks matches single blocks', () {
+      final key = Uint8List.fromList(List.generate(32, (i) => i));
+      // Long enough for every batch size of the aes crate (up to 64 blocks).
+      final input = Uint8List.fromList(List.generate(130 * 16 + 5, (i) => i));
+      final expected = <int>[];
+      for (var i = 0; i * 16 < input.length; i++) {
+        expected.addAll(
+          CryptoUtils.aesCtr(
+            input: input.sublist(i * 16, min((i + 1) * 16, input.length)),
+            key: key,
+            iv: Uint8List(16)..[15] = i,
+          ),
+        );
+      }
+
+      expect(
+        CryptoUtils.aesCtr(input: input, key: key, iv: Uint8List(16)),
+        expected,
+      );
+    });
+
     test('pbkdf2', () {
       final derivedKey = base64Encode(CryptoUtils.pbkdf2(
         passphrase: 'Password'.codeUnits,
